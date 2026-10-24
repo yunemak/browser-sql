@@ -1,3 +1,17 @@
+:root {
+	--background: #f8faf7;
+	--surface: #ffffff;
+	--surface-secondary: #eff5fa;
+	--primary: #2563a6;
+	--primary-hover: #1d4f86;
+	--primary-light: #dbeafe;
+	--text-primary: #1e3042;
+	--text-secondary: #64788b;
+	--border: #d9e4ed;
+	--accent: #60a5fa;
+	--error: #d65a62;
+}
+
 * {
 	box-sizing: border-box;
 	padding: 0;
