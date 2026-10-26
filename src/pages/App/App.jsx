@@ -1,5 +1,12 @@
+// App.jsx
+import FileUpload from "../../components/FileUpload/FileUpload";
+
 const App = () => {
-	return <div>App</div>;
+	return (
+		<div>
+			<FileUpload />
+		</div>
+	);
 };
 
 export default App;
