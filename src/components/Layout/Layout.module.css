@@ -1,0 +1,19 @@
+.menu {
+	height: 60px;
+	background-color: var(--color-primary-blue);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 100px;
+}
+
+.link {
+	padding: 10px 20px;
+	text-decoration: none;
+	font-weight: 500;
+	color: var(--color-white);
+}
+
+.link:hover {
+	background-color: var(--color-primary-blue-hover);
+}
