@@ -24,9 +24,11 @@ const FileUpload = () => {
 	return (
 		<div {...getRootProps()}>
 			<p>Message: {message}</p>
-			{file ? <p>File Name: {file.name}</p> : null}
 			{file ? (
-				<p>File Size: {(file.size / (1024 * 1024)).toFixed(2)} MiB</p>
+				<>
+					<p>File Name: {file.name}</p>
+					<p>File Size: {(file.size / 1024 ** 2).toFixed(2)} MiB</p>
+				</>
 			) : null}
 			<input {...getInputProps()} />
 			Upload Your CSV
