@@ -9,9 +9,6 @@ import Home from "@/pages/Home/Home.jsx";
 import About from "@/pages/About/About.jsx";
 import App from "@/pages/App/App.jsx";
 
-// DuckDB
-import "./services/databases/db.js";
-
 const router = createBrowserRouter([
 	{
 		path: "/",
