@@ -17,3 +17,7 @@
 .link:hover {
 	background-color: var(--color-primary-blue-hover);
 }
+
+main {
+	margin: 100px;
+}

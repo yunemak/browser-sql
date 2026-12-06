@@ -10,7 +10,7 @@ const FileUpload = () => {
 			"text/csv": [".csv"],
 		},
 		onDrop: (acceptedFiles, fileRejections) => {
-			console.log(acceptedFiles, fileRejections);
+			// console.log(acceptedFiles, fileRejections);
 			if (fileRejections.length === 0) {
 				setFile(acceptedFiles[0]);
 				setMessage("File accepted");
