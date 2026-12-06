@@ -1,11 +1,12 @@
 // FileUpload.jsx
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 
-const FileUpload = () => {
+function FileUpload({ conn, db }) {
 	const [message, setMessage] = useState("");
 	const [file, setFile] = useState(null);
 	const { getRootProps, getInputProps } = useDropzone({
+		disabled: !db,
 		accept: {
 			"text/csv": [".csv"],
 		},
@@ -21,6 +22,11 @@ const FileUpload = () => {
 		},
 	});
 
+	useEffect(() => {
+		if (!file || !db) return;
+		parseFile(conn, db, file, setMessage);
+	}, [conn, db, file]);
+
 	return (
 		<div {...getRootProps()}>
 			<p>Message: {message}</p>
@@ -34,6 +40,23 @@ const FileUpload = () => {
 			Upload Your CSV
 		</div>
 	);
-};
+}
+
+async function parseFile(conn, db, file, setMessage) {
+	try {
+		setMessage("File is uploading...");
+		const buffer = new Uint8Array(await file.arrayBuffer());
+		await db.registerFileBuffer("uploaded.csv", buffer);
+		setMessage("File upload is successfull!");
+		await conn.query(
+			"CREATE TABLE veri AS SELECT * FROM read_csv_auto('uploaded.csv')",
+		);
+		const result = await conn.query("SELECT * FROM veri");
+		console.table(result.toArray().map((row) => row.toJSON()));
+	} catch (e) {
+		console.log(e);
+		setMessage("File upload failed!");
+	}
+}
 
 export default FileUpload;

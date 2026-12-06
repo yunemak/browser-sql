@@ -23,5 +23,8 @@ export async function initDB() {
 	// Create connection
 	const conn = await db.connect();
 
-	return conn;
+	return {
+		db,
+		conn,
+	};
 }

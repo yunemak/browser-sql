@@ -4,11 +4,13 @@ import { initDB } from "@/services/databases/db";
 import { useEffect, useState } from "react";
 
 const App = () => {
+	const [db, setDb] = useState(null);
 	const [conn, setConn] = useState(null);
 
 	useEffect(() => {
 		async function setupDB() {
-			const connection = await initDB();
+			const { db: database, conn: connection } = await initDB();
+			setDb(database);
 			setConn(connection);
 			const result = await connection.query("SELECT 1 + 1 AS result");
 			console.log(result.toArray()[0].result);
@@ -19,8 +21,8 @@ const App = () => {
 
 	return (
 		<div>
-			<FileUpload />
-			<div>{conn ? "Database ready" : "Database waiting"}</div>
+			<FileUpload conn={conn} db={db} />
+			<div>{conn && db ? "Database ready" : "Database waiting"}</div>
 		</div>
 	);
 };
