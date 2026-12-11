@@ -1,10 +1,14 @@
 // FileUpload.jsx
 import { useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
+import { importCSV } from "@/services/databases/importCSV";
 
 function FileUpload({ conn, db }) {
 	const [message, setMessage] = useState("");
 	const [file, setFile] = useState(null);
+	const [loading, setLoading] = useState(false);
+	const [fileInfo, setFileInfo] = useState(null);
+
 	const { getRootProps, getInputProps } = useDropzone({
 		disabled: !db,
 		accept: {
@@ -24,39 +28,53 @@ function FileUpload({ conn, db }) {
 
 	useEffect(() => {
 		if (!file || !db) return;
-		parseFile(conn, db, file, setMessage);
+		async function getFile() {
+			try {
+				setLoading(true);
+				setMessage("File is uploading...");
+
+				const ret = await importCSV(conn, db, file);
+
+				setFileInfo(ret);
+				setMessage("File uploaded successfully!");
+			} catch (error) {
+				console.log(error);
+				setMessage("File upload failed");
+			} finally {
+				setLoading(false);
+			}
+		}
+
+		getFile();
 	}, [conn, db, file]);
 
 	return (
-		<div {...getRootProps()}>
-			<p>Message: {message}</p>
-			{file ? (
-				<>
-					<p>File Name: {file.name}</p>
-					<p>File Size: {(file.size / 1024 ** 2).toFixed(2)} MiB</p>
-				</>
-			) : null}
-			<input {...getInputProps()} />
-			Upload Your CSV
+		<div>
+			<div {...getRootProps()}>
+				<p>Message: {message}</p>
+				{file ? (
+					<>
+						<p>File Name: {file.name}</p>
+						<p>
+							File Size: {(file.size / 1024 ** 2).toFixed(2)} MiB
+						</p>
+					</>
+				) : null}
+				<input {...getInputProps()} />
+				Upload Your CSV
+			</div>
+			<div>
+				{loading && <p>Loading...</p>}
+				{fileInfo && (
+					<div>
+						<p>Table: {fileInfo.tableName}</p>
+						<p>Rows: {fileInfo.rowCount}</p>
+						<p>File: {fileInfo.fileName}</p>
+					</div>
+				)}
+			</div>
 		</div>
 	);
-}
-
-async function parseFile(conn, db, file, setMessage) {
-	try {
-		setMessage("File is uploading...");
-		const buffer = new Uint8Array(await file.arrayBuffer());
-		await db.registerFileBuffer("uploaded.csv", buffer);
-		setMessage("File upload is successfull!");
-		await conn.query(
-			"CREATE TABLE veri AS SELECT * FROM read_csv_auto('uploaded.csv')",
-		);
-		const result = await conn.query("SELECT * FROM veri");
-		console.table(result.toArray().map((row) => row.toJSON()));
-	} catch (e) {
-		console.log(e);
-		setMessage("File upload failed!");
-	}
 }
 
 export default FileUpload;
