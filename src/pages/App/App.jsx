@@ -2,10 +2,13 @@
 import FileUpload from "@/components/FileUpload/FileUpload";
 import { initDB } from "@/services/databases/db";
 import { useEffect, useState } from "react";
+import QueryEditor from "@/components/QueryEditor/QueryEditor.jsx";
+import ResultsTable from "@/components/ResultsTable/ResultsTable";
 
 const App = () => {
 	const [db, setDb] = useState(null);
 	const [conn, setConn] = useState(null);
+	const [result, setResult] = useState(null);
 
 	useEffect(() => {
 		async function setupDB() {
@@ -20,10 +23,14 @@ const App = () => {
 	}, []);
 
 	return (
-		<div>
-			<FileUpload conn={conn} db={db} />
-			<div>{conn && db ? "Database ready" : "Database waiting"}</div>
-		</div>
+		<>
+			<div>
+				<FileUpload conn={conn} db={db} />
+				<div>{conn && db ? "Database ready" : "Database waiting"}</div>
+			</div>
+			<QueryEditor conn={conn} setResult={setResult} />
+			<ResultsTable result={result} />
+		</>
 	);
 };
 
