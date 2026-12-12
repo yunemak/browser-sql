@@ -52,7 +52,6 @@ function FileUpload({ conn, db }) {
 	return (
 		<div className={styles.uploadAreaContainer}>
 			<div {...getRootProps()} className={styles.uploadArea}>
-				<p>Upload Your CSV</p>
 				<p>Message: {message}</p>
 				{file ? (
 					<>

@@ -28,10 +28,9 @@ const App = () => {
 			<div>
 				{conn && db ? "Database is ready" : "Database is loading..."}
 			</div>
+			<p>Upload Your CSV below</p>
 
-			<div>
-				<FileUpload conn={conn} db={db} />
-			</div>
+			<FileUpload conn={conn} db={db} />
 			<QueryEditor conn={conn} setResult={setResult} />
 			<ResultsTable result={result} />
 		</div>

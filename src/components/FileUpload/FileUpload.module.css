@@ -3,6 +3,11 @@
 	padding: 20px;
 	width: 400px;
 	height: 200px;
+	background-image: url("@/assets/upload.svg");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	background-color: var(--color-background-white-hover);
 }
 
 .uploadAreaContainer {
