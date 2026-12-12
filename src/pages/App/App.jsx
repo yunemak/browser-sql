@@ -4,6 +4,7 @@ import { initDB } from "@/services/databases/db";
 import { useEffect, useState } from "react";
 import QueryEditor from "@/components/QueryEditor/QueryEditor.jsx";
 import ResultsTable from "@/components/ResultsTable/ResultsTable";
+import styles from "./App.module.css";
 
 const App = () => {
 	const [db, setDb] = useState(null);
@@ -23,14 +24,17 @@ const App = () => {
 	}, []);
 
 	return (
-		<>
+		<div className={styles.app}>
+			<div>
+				{conn && db ? "Database is ready" : "Database is loading..."}
+			</div>
+
 			<div>
 				<FileUpload conn={conn} db={db} />
-				<div>{conn && db ? "Database ready" : "Database waiting"}</div>
 			</div>
 			<QueryEditor conn={conn} setResult={setResult} />
 			<ResultsTable result={result} />
-		</>
+		</div>
 	);
 };
 
