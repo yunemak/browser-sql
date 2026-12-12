@@ -1,0 +1,11 @@
+.uploadArea {
+	border: 2px dashed black;
+	padding: 20px;
+	width: 400px;
+	height: 200px;
+}
+
+.uploadAreaContainer {
+	display: flex;
+	justify-content: center;
+}

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { importCSV } from "@/services/databases/importCSV";
+import styles from "./FileUpload.module.css";
 
 function FileUpload({ conn, db }) {
 	const [message, setMessage] = useState("");
@@ -49,8 +50,9 @@ function FileUpload({ conn, db }) {
 	}, [conn, db, file]);
 
 	return (
-		<div>
-			<div {...getRootProps()}>
+		<div className={styles.uploadAreaContainer}>
+			<div {...getRootProps()} className={styles.uploadArea}>
+				<p>Upload Your CSV</p>
 				<p>Message: {message}</p>
 				{file ? (
 					<>
@@ -61,7 +63,6 @@ function FileUpload({ conn, db }) {
 					</>
 				) : null}
 				<input {...getInputProps()} />
-				Upload Your CSV
 			</div>
 			<div>
 				{loading && <p>Loading...</p>}
