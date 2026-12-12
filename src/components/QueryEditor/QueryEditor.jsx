@@ -1,3 +1,4 @@
+// QueryEditor.jsx
 import { useState, useEffect } from "react";
 import { queryCSV } from "@/services/databases/queryCSV.js";
 
