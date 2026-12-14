@@ -34,7 +34,6 @@ const App = () => {
 			</div>
 			{dbStatus !== "loading" ? (
 				<>
-					<p>Upload Your CSV below</p>
 
 					<FileUpload conn={conn} db={db} />
 					<QueryEditor conn={conn} setResult={setResult} />
