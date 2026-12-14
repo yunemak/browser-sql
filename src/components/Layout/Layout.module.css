@@ -22,7 +22,11 @@
 	border-bottom: 2px solid var(--color-primary-white);
 }
 
-.menuLink:active {
+.menuLinkActive {
+	padding: 8px 20px 6px 20px;
+	text-decoration: none;
+	font-weight: 500;
+	color: var(--color-white);
 	border-bottom: 2px solid var(--color-primary-white);
 }
 

@@ -1,23 +1,38 @@
-import { Link, Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import styles from "./Layout.module.css";
 
 const Layout = () => {
 	return (
 		<>
 			<nav className={styles.menu}>
-				<Link to="/" className={styles.menuLink}>
+				<NavLink
+					to="/"
+					className={({ isActive }) =>
+						isActive ? styles.menuLinkActive : styles.menuLink
+					}
+				>
 					Home
-				</Link>
-				<Link to="/about" className={styles.menuLink}>
+				</NavLink>
+				<NavLink
+					to="/about"
+					className={({ isActive }) =>
+						isActive ? styles.menuLinkActive : styles.menuLink
+					}
+				>
 					About
-				</Link>
-				<Link to="/app" className={styles.menuLink}>
+				</NavLink>
+				<NavLink
+					to="/app"
+					className={({ isActive }) =>
+						isActive ? styles.menuLinkActive : styles.menuLink
+					}
+				>
 					App
-				</Link>
+				</NavLink>
 			</nav>
 			<main className={styles.main}>
 				<Outlet />
-			</main>	
+			</main>
 			<footer className={styles.footer}>
 				<div>
 					<ul>
