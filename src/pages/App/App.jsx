@@ -32,7 +32,7 @@ const App = () => {
 						: "Initializing database..."}
 				</span>
 			</div>
-			{dbStatus === "ready" ? (
+			{dbStatus !== "loading" ? (
 				<>
 					<p>Upload Your CSV below</p>
 
