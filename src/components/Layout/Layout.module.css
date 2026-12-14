@@ -1,6 +1,8 @@
 .menu {
 	height: 60px;
 	background-color: var(--color-primary-blue);
+	color: var(--color-primary-white);
+	/* Layout */
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -15,12 +17,29 @@
 }
 
 .link:hover {
-	background-color: var(--color-primary-blue-hover);
+	background-color: var(--color-secondary-blue);
+}
+
+main,
+footer {
+	margin: 100px;
+	display: flex;
 }
 
 main {
-	margin: 100px;
-	display: flex;
 	flex-direction: column;
 	gap: 50px;
+}
+
+footer {
+	justify-content: center;
+	gap: 50px;
+}
+
+footer ul {
+	list-style-type: none;
+}
+
+footer ul li:first-child {
+	font-weight: bold;
 }

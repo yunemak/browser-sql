@@ -11,12 +11,31 @@ const Layout = () => {
 				<Link to="/about" className={styles.link}>
 					About
 				</Link>
-				<Link to="/app" className={styles.link}>App</Link>
+				<Link to="/app" className={styles.link}>
+					App
+				</Link>
 			</nav>
 			<main>
 				<Outlet />
 			</main>
-			<footer>This is the footer</footer>
+			<footer>
+				<div>
+					<ul>
+						<li>Project</li>
+						<li>About</li>
+						<li>Github Repository</li>
+						<li>Documentation</li>
+					</ul>
+				</div>
+				<div>
+					<ul>
+						<li>Connect</li>
+						<li>Email</li>
+						<li>Github Profile</li>
+						<li>LinkedIn</li>
+					</ul>
+				</div>
+			</footer>
 		</>
 	);
 };
