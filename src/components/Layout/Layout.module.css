@@ -1,3 +1,4 @@
+/* Menu */
 .menu {
 	height: 80px;
 	background-color: var(--color-primary-blue);
@@ -25,26 +26,26 @@
 	border-bottom: 2px solid var(--color-primary-white);
 }
 
-main,
-footer {
+/* Main */
+.main {
 	margin: 100px;
 	display: flex;
-}
-
-main {
+	gap: 50px;
 	flex-direction: column;
-	gap: 50px;
 }
 
-footer {
+/* Footer */
+.footer {
+	margin: 100px;
+	display: flex;
+	gap: 50px;
 	justify-content: center;
-	gap: 50px;
 }
 
-footer ul {
+.footer ul {
 	list-style-type: none;
 }
 
-footer ul li:first-child {
+.footer ul li:first-child {
 	font-weight: bold;
 }

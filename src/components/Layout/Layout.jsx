@@ -15,10 +15,10 @@ const Layout = () => {
 					App
 				</Link>
 			</nav>
-			<main>
+			<main className={styles.main}>
 				<Outlet />
 			</main>
-			<footer>
+			<footer className={styles.footer}>
 				<div>
 					<ul>
 						<li>Project</li>
