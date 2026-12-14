@@ -15,3 +15,39 @@
 .smallHeroText {
 	font-size: 30px;
 }
+
+.text {
+}
+
+.emphasize {
+	font-size: inherit;
+	color: var(--color-primary-blue);
+}
+
+.buttonContainer {
+	/* Layout */
+	display: flex;
+	gap: 20px;
+}
+
+.button {
+	text-decoration: none;
+	padding: 15px 25px;
+	cursor: pointer;
+	border: none;
+	font-weight: bold;
+}
+
+.button:visited {
+	color: inherit;
+}
+
+#startQueryingButton {
+	background-color: var(--color-primary-blue);
+	color: var(--color-primary-white);
+}
+
+#viewOnGithubButton {
+	background-color: var(--color-primary-gray);
+	border: 2px solid black;
+}

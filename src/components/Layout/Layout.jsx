@@ -17,7 +17,7 @@ const Layout = () => {
 			</nav>
 			<main className={styles.main}>
 				<Outlet />
-			</main>
+			</main>	
 			<footer className={styles.footer}>
 				<div>
 					<ul>
