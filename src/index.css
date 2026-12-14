@@ -11,7 +11,8 @@
 
 	/*		Permanant Colors */
 	--color-primary-blue: #2563eb; /* Accent */
-	--color-secondary-blue: #1d4ed8;
+	--color-primary-blue-hover: #1d4ed8;
+	--color-primary-blue-active: #1e40af;
 }
 
 body {
@@ -25,7 +26,7 @@ body {
 		Arial,
 		sans-serif;
 	font-weight: 400;
-	background-color: var(--color-background-white);
+	background-color: var(--color-primary-white);
 }
 
 * {

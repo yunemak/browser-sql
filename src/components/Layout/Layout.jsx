@@ -5,13 +5,13 @@ const Layout = () => {
 	return (
 		<>
 			<nav className={styles.menu}>
-				<Link to="/" className={styles.link}>
+				<Link to="/" className={styles.menuLink}>
 					Home
 				</Link>
-				<Link to="/about" className={styles.link}>
+				<Link to="/about" className={styles.menuLink}>
 					About
 				</Link>
-				<Link to="/app" className={styles.link}>
+				<Link to="/app" className={styles.menuLink}>
 					App
 				</Link>
 			</nav>

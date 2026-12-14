@@ -1,5 +1,5 @@
 .menu {
-	height: 60px;
+	height: 80px;
 	background-color: var(--color-primary-blue);
 	color: var(--color-primary-white);
 	/* Layout */
@@ -9,15 +9,20 @@
 	gap: 100px;
 }
 
-.link {
-	padding: 10px 20px;
+.menuLink {
+	padding: 8px 20px 6px 20px;
 	text-decoration: none;
 	font-weight: 500;
 	color: var(--color-white);
+	border-bottom: 2px solid var(--color-primary-blue);
 }
 
-.link:hover {
-	background-color: var(--color-secondary-blue);
+.menuLink:hover {
+	border-bottom: 2px solid var(--color-primary-white);
+}
+
+.menuLink:active {
+	border-bottom: 2px solid var(--color-primary-white);
 }
 
 main,
