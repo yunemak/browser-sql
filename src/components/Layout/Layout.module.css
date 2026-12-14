@@ -28,7 +28,8 @@
 
 /* Main */
 .main {
-	margin: 100px;
+	flex: 1;
+	margin: 50px 100px;
 	display: flex;
 	gap: 50px;
 	flex-direction: column;
@@ -36,7 +37,9 @@
 
 /* Footer */
 .footer {
-	margin: 100px;
+	background-color: var(--color-primary-gray);
+	padding: 50px;
+	/* Layout */
 	display: flex;
 	gap: 50px;
 	justify-content: center;

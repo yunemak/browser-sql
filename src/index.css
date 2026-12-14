@@ -35,3 +35,11 @@ body {
 	margin: 0;
 	font-size: 20px;
 }
+
+#root {
+	min-height: 100vh;
+	/* Layout */
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+}
