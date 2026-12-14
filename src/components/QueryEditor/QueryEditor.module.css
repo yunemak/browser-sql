@@ -1,0 +1,15 @@
+.terminal {
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+}
+
+.runButton {
+	cursor: pointer;
+	border: none;
+	background-color: var(--color-primary-blue);
+	color: var(--color-primary-white);
+	padding: 10px 20px;
+	border-radius: 20px;
+	align-self: center;
+}

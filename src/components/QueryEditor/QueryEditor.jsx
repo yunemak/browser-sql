@@ -1,6 +1,7 @@
 // QueryEditor.jsx
 import { useState, useEffect } from "react";
 import { queryCSV } from "@/services/databases/queryCSV.js";
+import styles from "./QueryEditor.module.css";
 
 export default function QueryEditor({ conn, setResult }) {
 	const [query, setQuery] = useState("");
@@ -29,7 +30,7 @@ export default function QueryEditor({ conn, setResult }) {
 	}
 
 	return (
-		<div>
+		<div className={styles.terminal}>
 			<h2>SQL Terminal</h2>
 			<textarea
 				value={query}
@@ -37,7 +38,7 @@ export default function QueryEditor({ conn, setResult }) {
 				placeholder="Write your SQL query here"
 				rows={8}
 			/>
-			<button onClick={executeQuery} disabled={!conn || loading}>
+			<button className={styles.runButton} onClick={executeQuery} disabled={!conn || loading}>
 				{loading ? "Running..." : "Run"}
 			</button>
 
