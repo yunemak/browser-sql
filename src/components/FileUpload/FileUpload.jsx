@@ -16,7 +16,7 @@ function FileUpload({ conn, db }) {
 			"text/csv": [".csv"],
 		},
 		onDrop: (acceptedFiles, fileRejections) => {
-			// console.log(acceptedFiles, fileRejections);
+			console.log(acceptedFiles, fileRejections);
 			if (fileRejections.length === 0) {
 				setFile(acceptedFiles[0]);
 				setMessage("File accepted");
@@ -77,7 +77,6 @@ function FileUpload({ conn, db }) {
 						<div>
 							<p>Table: {fileInfo.tableName}</p>
 							<p>Rows: {fileInfo.rowCount}</p>
-							<p>File: {fileInfo.fileName}</p>
 						</div>
 					)}
 				</div>

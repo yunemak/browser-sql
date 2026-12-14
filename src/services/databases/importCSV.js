@@ -1,24 +1,24 @@
 // importCSV.js
 export async function importCSV(conn, db, file) {
-	const fileName = `upload-${Date.now()}.csv`;
+	const tableName = file.name.replace(/\.csv$/i, "");
+	const tableIdentifier = `"${tableName.replaceAll('"', '""')}"`;
+	const fileIdentifier = file.name.replaceAll("'", "''");
 
 	const buffer = new Uint8Array(await file.arrayBuffer());
-
-	await db.registerFileBuffer(fileName, buffer);
+	await db.registerFileBuffer(file.name, buffer);
 
 	await conn.query(`
-		CREATE OR REPLACE TABLE uploaded_data AS
+		CREATE OR REPLACE TABLE ${tableIdentifier} AS
         SELECT *
-        FROM read_csv_auto('${fileName}')
+        FROM read_csv_auto('${fileIdentifier}')
 	`);
 
 	const result = await conn.query(
-		"SELECT COUNT(*) AS total FROM uploaded_data",
+		`SELECT COUNT(*) AS total FROM ${tableIdentifier}`,
 	);
 
 	return {
-		tableName: "uploaded_data",
+		tableName: tableIdentifier,
 		rowCount: Number(result.toArray()[0].total),
-		fileName: file.name,
 	};
 }
