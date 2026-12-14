@@ -30,18 +30,28 @@ export default function QueryEditor({ conn, setResult }) {
 	}
 
 	return (
-		<div className={styles.terminal}>
-			<h2>SQL Terminal</h2>
-			<textarea
-				value={query}
-				onChange={(e) => setQuery(e.target.value)}
-				placeholder="Write your SQL query here"
-				rows={8}
-			/>
-			<button className={styles.runButton} onClick={executeQuery} disabled={!conn || loading}>
-				{loading ? "Running..." : "Run"}
-			</button>
-
+		<div className={styles.terminalContainer}>
+			<div className={styles.terminalHeader}>
+				<div></div>
+				<div></div>
+				<div></div>
+				<h2>BrowserSQL - SQL Terminal</h2>
+			</div>
+			<div className={styles.terminal}>
+				<textarea
+					value={query}
+					onChange={(e) => setQuery(e.target.value)}
+					placeholder="Write your SQL query here"
+					rows={8}
+				/>
+				<button
+					className={styles.runButton}
+					onClick={executeQuery}
+					disabled={!conn || loading}
+				>
+					{loading ? "Running..." : "Run"}
+				</button>
+			</div>
 			{error && <p>{error}</p>}
 		</div>
 	);

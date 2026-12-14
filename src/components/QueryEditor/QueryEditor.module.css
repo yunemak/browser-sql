@@ -1,15 +1,42 @@
-.terminal {
+.terminalContainer {
+	width: 60%;
+	border-radius: 10px;
+	overflow: hidden;
+	/* Layout */
 	display: flex;
 	flex-direction: column;
-	gap: 50px;
+}
+
+.terminalHeader {
+	border: none;
+	padding: 20px;
+	background-color: var(--color-terminal-header);
+	color: var(--color-primary-white);
+	display: flex;
+}
+
+.terminal {
+	padding: 20px;
+	color: var(--color-primary-white);
+	border: none;
+	background-color: var(--color-terminal);
+	/* Layout */
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.terminal textarea {
+	width: 100%;
+	color: inherit;
+	background-color: inherit;
+	border: none;
 }
 
 .runButton {
-	cursor: pointer;
-	border: none;
-	background-color: var(--color-primary-blue);
-	color: var(--color-primary-white);
 	padding: 10px 20px;
-	border-radius: 20px;
-	align-self: center;
+	background-color: var(--color-primary-blue);
+	border: none;
+	color: var(--color-primary-white);
+	align-self: flex-end;
 }
