@@ -31,6 +31,9 @@
 	color: inherit;
 	background-color: inherit;
 	border: none;
+	outline: none;
+	resize: vertical;
+	min-height: 100px;
 }
 
 .runButton {
@@ -39,4 +42,5 @@
 	border: none;
 	color: var(--color-primary-white);
 	align-self: flex-end;
+	cursor: pointer;
 }
