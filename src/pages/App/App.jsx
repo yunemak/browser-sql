@@ -10,6 +10,7 @@ const App = () => {
 	const [db, setDb] = useState(null);
 	const [conn, setConn] = useState(null);
 	const [result, setResult] = useState(null);
+	const dbStatus = !conn || !db ? "loading" : "ready";
 
 	useEffect(() => {
 		async function setupDB() {
@@ -23,8 +24,13 @@ const App = () => {
 
 	return (
 		<div className={styles.app}>
-			<div>
-				{conn && db ? "Database is ready" : "Database is loading..."}
+			<div className={`${styles.dbStatus} ${styles[dbStatus]}`}>
+				<span className={styles.statusDot}></span>
+				<span>
+					{dbStatus === "ready"
+						? "Database ready"
+						: "Initializing database..."}
+				</span>
 			</div>
 			<p>Upload Your CSV below</p>
 

@@ -13,6 +13,8 @@
 	--color-primary-blue: #2563eb; /* Accent */
 	--color-primary-blue-hover: #1d4ed8;
 	--color-primary-blue-active: #1e40af;
+
+	--color-primary-green: #15803d;
 }
 
 body {
