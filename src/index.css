@@ -11,10 +11,13 @@
 
 	/*		Permanant Colors */
 	--color-primary-blue: #2563eb; /* Accent */
+	--color-primary-blue-background: #eff6ff;
 	--color-primary-blue-hover: #1d4ed8;
 	--color-primary-blue-active: #1e40af;
 
-	--color-primary-green: #15803d;
+	--color-primary-green: #22c55e;
+	--color-primary-green-font: #15803d;
+	--color-primary-green-background: #f0fdf4;
 }
 
 body {

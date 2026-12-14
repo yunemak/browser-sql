@@ -22,8 +22,8 @@
 }
 
 .loading {
-	background: #eff6ff;
-	color: #2563eb;
+	background: var(--color-primary-blue-background);
+	color: var(--color-primary-blue);
 }
 
 .loading .statusDot {
@@ -32,12 +32,12 @@
 }
 
 .ready {
-	background: #f0fdf4;
-	color: var(--color-primary-green);
+	background: var(--color-primary-green-background);
+	color: var(--color-primary-green-font);
 }
 
 .ready .statusDot {
-	background: #22c55e;
+	background: var(--color-primary-green);
 }
 
 @keyframes pulse {

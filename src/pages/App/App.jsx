@@ -10,7 +10,7 @@ const App = () => {
 	const [db, setDb] = useState(null);
 	const [conn, setConn] = useState(null);
 	const [result, setResult] = useState(null);
-	const dbStatus = !conn || !db ? "loading" : "ready";
+	const dbStatus = conn && db ? "ready" : "loading";
 
 	useEffect(() => {
 		async function setupDB() {
