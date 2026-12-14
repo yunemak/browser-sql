@@ -1,4 +1,17 @@
 .hero {
-	background-color: red;
+	color: black;
 	padding: 50px;
+	/* Layout */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.bigHeroText {
+	font-size: 50px;
+}
+
+.smallHeroText {
+	font-size: 30px;
 }
