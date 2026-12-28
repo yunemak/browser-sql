@@ -39,6 +39,9 @@ const App = () => {
 
 					{dbStatus !== "loading" ? <></> : null}
 				</div>
+				<div className={styles.tables}>
+					<h2>Tables</h2>
+				</div>
 			</div>
 			<div className={styles.canvas}>
 				<FileUpload conn={conn} db={db} />
