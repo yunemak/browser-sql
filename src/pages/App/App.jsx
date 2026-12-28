@@ -39,7 +39,9 @@ const App = () => {
 							const importedFiles =
 								Array.from(e.target.files) ?? [];
 							setFiles((prev) => [...prev, ...importedFiles]);
-							files.map((file) => importCSV(conn, db, file));
+							importedFiles.forEach((file) =>
+								importCSV(conn, db, file),
+							);
 						}}
 					/>
 					<label className={styles.button}>Export</label>
