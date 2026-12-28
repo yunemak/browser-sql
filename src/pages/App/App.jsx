@@ -24,21 +24,25 @@ const App = () => {
 
 	return (
 		<div className={styles.app}>
-			<div className={`${styles.dbStatus} ${styles[dbStatus]}`}>
-				<span className={styles.statusDot}></span>
-				<span>
-					{dbStatus === "ready"
-						? "Database ready"
-						: "Initializing database..."}
-				</span>
+			<div className={styles.sidebar}>
+				sidebar
+				<div className={`${styles.dbStatus} ${styles[dbStatus]}`}>
+					<span className={styles.statusDot}></span>
+					<span>
+						{dbStatus === "ready"
+							? "Database ready"
+							: "Initializing database..."}
+					</span>
+
+					{dbStatus !== "loading" ? <></> : null}
+				</div>
 			</div>
-			<FileUpload conn={conn} db={db} />
-			{dbStatus !== "loading" ? (
-				<>
-					<QueryEditor conn={conn} setResult={setResult} />
-					<ResultsTable result={result} />
-				</>
-			) : null}
+			<div className={styles.canvas}>
+				<FileUpload conn={conn} db={db} />
+
+				<ResultsTable result={result} />
+			</div>
+			<QueryEditor conn={conn} setResult={setResult} />
 		</div>
 	);
 };

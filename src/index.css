@@ -34,7 +34,7 @@ body {
 		Arial,
 		sans-serif;
 	font-weight: 400;
-	background-color: var(--color-primary-white);
+	background-color: var(--color-secondary-white);
 }
 
 * {
@@ -49,5 +49,4 @@ body {
 	/* Layout */
 	display: flex;
 	flex-direction: column;
-	gap: 50px;
 }
