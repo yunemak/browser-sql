@@ -1,5 +1,6 @@
 /* Menu */
 .menu {
+	box-shadow: var(--shadow);
 	height: 80px;
 	background-color: var(--color-primary-blue);
 	color: var(--color-primary-white);

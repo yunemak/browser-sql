@@ -2,7 +2,7 @@
 	/* Layout Colors */
 	/*		Light Colors */
 	--color-primary-white: #fff;
-	--color-secondary-white: #f8fafc;
+	--color-secondary-white: #fafaf8;
 	--color-primary-gray: #f1f5f9;
 
 	/*		Dark Colors */
@@ -21,6 +21,8 @@
 	--color-primary-green: #22c55e;
 	--color-primary-green-font: #15803d;
 	--color-primary-green-background: #f0fdf4;
+
+	--shadow: 4px 0 24px 0 rgba(0, 0, 0, 0.2);
 }
 
 body {

@@ -46,6 +46,7 @@
 }
 
 .sidebar {
+	box-shadow: var(--shadow);
 	width: 200px;
 	background-color: var(--color-primary-white);
 	border-right: 2px solid black;
