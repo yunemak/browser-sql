@@ -53,6 +53,15 @@
 	flex-direction: column;
 }
 
+.buttons {
+	display: flex;
+}
+
+.buttons button {
+	flex: 1;
+	border: 1px solid black;
+}
+
 .canvas {
 	flex: 1;
 	display: flex;

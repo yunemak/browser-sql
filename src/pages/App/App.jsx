@@ -25,7 +25,10 @@ const App = () => {
 	return (
 		<div className={styles.app}>
 			<div className={styles.sidebar}>
-				sidebar
+				<div className={styles.buttons}>
+					<button>Upload</button>
+					<button>Export</button>
+				</div>
 				<div className={`${styles.dbStatus} ${styles[dbStatus]}`}>
 					<span className={styles.statusDot}></span>
 					<span>
