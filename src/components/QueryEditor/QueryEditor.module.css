@@ -8,18 +8,10 @@
 	flex-direction: column;
 }
 
-.terminalHeader {
-	border: none;
-	padding: 20px;
-	background-color: var(--color-terminal-header);
-	color: var(--color-primary-white);
-	display: flex;
-}
-
 .terminal {
+	border-top: 20px solid var(--color-terminal-header);
 	padding: 20px;
 	color: var(--color-primary-white);
-	border: none;
 	background-color: var(--color-terminal);
 	/* Layout */
 	display: flex;
@@ -38,6 +30,9 @@
 }
 
 .runButton {
+	position: absolute;
+	top: 30px;
+	right: 10px;
 	padding: 10px 20px;
 	background-color: var(--color-primary-blue);
 	border: none;

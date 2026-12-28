@@ -31,12 +31,6 @@ export default function QueryEditor({ conn, setResult }) {
 
 	return (
 		<div className={styles.terminalContainer}>
-			<div className={styles.terminalHeader}>
-				<div></div>
-				<div></div>
-				<div></div>
-				<h2>BrowserSQL - SQL Terminal</h2>
-			</div>
 			<div className={styles.terminal}>
 				<textarea
 					value={query}
