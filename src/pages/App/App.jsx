@@ -32,9 +32,9 @@ const App = () => {
 						: "Initializing database..."}
 				</span>
 			</div>
+			<FileUpload conn={conn} db={db} />
 			{dbStatus !== "loading" ? (
 				<>
-					<FileUpload conn={conn} db={db} />
 					<QueryEditor conn={conn} setResult={setResult} />
 					<ResultsTable result={result} />
 				</>

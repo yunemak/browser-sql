@@ -51,16 +51,14 @@ function FileUpload({ conn, db }) {
 
 	return (
 		<>
-			{!file ? (
-				<>
-					<p>Upload Your CSV below</p>
-					<div className={styles.uploadAreaContainer}>
-						<div {...getRootProps()} className={styles.uploadArea}>
-							<input {...getInputProps()} />
-						</div>
+			<div>
+				<p>Upload Your CSV below</p>
+				<div className={styles.uploadAreaContainer}>
+					<div {...getRootProps()} className={styles.uploadArea}>
+						<input {...getInputProps()} />
 					</div>
-				</>
-			) : null}
+				</div>
+			</div>
 			<div>
 				<p>Message: {message}</p>
 				{file ? (
