@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import QueryEditor from "@/components/QueryEditor/QueryEditor.jsx";
 import ResultsTable from "@/components/ResultsTable/ResultsTable";
 import styles from "./App.module.css";
+import { importCSV } from "../../services/databases/importCSV";
 
 const App = () => {
 	const [db, setDb] = useState(null);
@@ -26,8 +27,11 @@ const App = () => {
 		<div className={styles.app}>
 			<div className={styles.sidebar}>
 				<div className={styles.buttons}>
-					<button>Upload</button>
-					<button>Export</button>
+					<label htmlFor="import" className={styles.button}>
+						Import
+					</label>
+					<input type="file" id="import" accept=".csv" hidden />
+					<label className={styles.button}>Export</label>
 				</div>
 				<div className={`${styles.dbStatus} ${styles[dbStatus]}`}>
 					<span className={styles.statusDot}></span>
@@ -44,8 +48,6 @@ const App = () => {
 				</div>
 			</div>
 			<div className={styles.canvas}>
-				<FileUpload conn={conn} db={db} />
-
 				<ResultsTable result={result} />
 			</div>
 			<QueryEditor conn={conn} setResult={setResult} />
