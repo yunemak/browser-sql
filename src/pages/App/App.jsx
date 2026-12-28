@@ -11,6 +11,7 @@ const App = () => {
 	const [db, setDb] = useState(null);
 	const [conn, setConn] = useState(null);
 	const [result, setResult] = useState(null);
+	const [files, setFiles] = useState([]);
 	const dbStatus = conn && db ? "ready" : "loading";
 
 	useEffect(() => {
@@ -30,7 +31,18 @@ const App = () => {
 					<label htmlFor="import" className={styles.button}>
 						Import
 					</label>
-					<input type="file" id="import" accept=".csv" hidden />
+					<input
+						type="file"
+						id="import"
+						accept=".csv"
+						hidden
+						onChange={(e) => {
+							const importedFiles =
+								Array.from(e.target.files) ?? [];
+							setFiles((prev) => [...prev, ...importedFiles]);
+							files.map((file) => importCSV(conn, db, file));
+						}}
+					/>
 					<label className={styles.button}>Export</label>
 				</div>
 				<div className={`${styles.dbStatus} ${styles[dbStatus]}`}>
@@ -45,6 +57,11 @@ const App = () => {
 				</div>
 				<div className={styles.tables}>
 					<h2>Tables</h2>
+					{files
+						? files.map((file) => (
+								<li key={file.name}>{file.name}</li>
+							))
+						: null}
 				</div>
 			</div>
 			<div className={styles.canvas}>
