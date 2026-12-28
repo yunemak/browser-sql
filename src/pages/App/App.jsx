@@ -1,5 +1,4 @@
 // App.jsx
-import FileUpload from "@/components/FileUpload/FileUpload";
 import { initDB } from "@/services/databases/db";
 import { useEffect, useState } from "react";
 import QueryEditor from "@/components/QueryEditor/QueryEditor.jsx";
