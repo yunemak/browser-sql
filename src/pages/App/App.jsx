@@ -38,10 +38,26 @@ const App = () => {
 						onChange={(e) => {
 							const importedFiles =
 								Array.from(e.target.files) ?? [];
+							if (importedFiles.length == 0) return;
+							if (!db || !conn) {
+								console.log("Database is not ready");
+							}
+
 							setFiles((prev) => [...prev, ...importedFiles]);
-							importedFiles.forEach((file) =>
-								importCSV(conn, db, file),
-							);
+							async function importCSVFiles() {
+								try {
+									await Promise.all(
+										importedFiles.map((file) =>
+											importCSV(conn, db, file),
+										),
+									);
+								} catch (err) {
+									console.error("CSV import hatası:", err);
+								} finally {
+									e.target.value = "";
+								}
+							}
+							importCSVFiles();
 						}}
 					/>
 					<label className={styles.button}>Export</label>
