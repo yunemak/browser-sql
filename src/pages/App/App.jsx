@@ -27,7 +27,7 @@ const App = () => {
 		<div className={styles.app}>
 			<div className={styles.sidebar}>
 				<div className={styles.buttons}>
-					<label htmlFor="import" className={styles.button}>
+					<label htmlFor="import" className={styles.button} id={styles.importBtn}>
 						Import
 					</label>
 					<input
@@ -52,7 +52,7 @@ const App = () => {
 										),
 									);
 								} catch (err) {
-									console.error("CSV import hatası:", err);
+									console.error("CSV import error:", err);
 								} finally {
 									e.target.value = "";
 								}
