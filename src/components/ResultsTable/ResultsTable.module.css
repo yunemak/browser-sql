@@ -1,7 +1,6 @@
 .tableContainer {
 	width: 90vw;
 	height: 75vh;
-	margin: 24px auto;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
