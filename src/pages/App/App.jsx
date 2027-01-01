@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import QueryEditor from "@/components/QueryEditor/QueryEditor.jsx";
 import ResultsTable from "@/components/ResultsTable/ResultsTable";
 import styles from "./App.module.css";
-import { importCSV } from "../../services/databases/importCSV";
+import refreshTables from "./refreshTables.jsx";
 
 const App = () => {
 	const [db, setDb] = useState(null);
@@ -27,7 +27,11 @@ const App = () => {
 		<div className={styles.app}>
 			<div className={styles.sidebar}>
 				<div className={styles.buttons}>
-					<label htmlFor="import" className={styles.button} id={styles.importBtn}>
+					<label
+						htmlFor="import"
+						className={styles.button}
+						id={styles.importBtn}
+					>
 						Import
 					</label>
 					<input
@@ -35,30 +39,7 @@ const App = () => {
 						id="import"
 						accept=".csv"
 						hidden
-						onChange={(e) => {
-							const importedFiles =
-								Array.from(e.target.files) ?? [];
-							if (importedFiles.length == 0) return;
-							if (!db || !conn) {
-								console.log("Database is not ready");
-							}
-
-							setFiles((prev) => [...prev, ...importedFiles]);
-							async function importCSVFiles() {
-								try {
-									await Promise.all(
-										importedFiles.map((file) =>
-											importCSV(conn, db, file),
-										),
-									);
-								} catch (err) {
-									console.error("CSV import error:", err);
-								} finally {
-									e.target.value = "";
-								}
-							}
-							importCSVFiles();
-						}}
+						onChange={(e) => refreshTables(e, conn, db, setFiles)}
 					/>
 					<label className={styles.button}>Export</label>
 				</div>
